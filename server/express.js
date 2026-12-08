@@ -9,8 +9,12 @@ import authRoutes from "./routes/auth.routes.js";
 import contactRoutes from "./routes/contact.routes.js";
 import projectRoutes from "./routes/project.routes.js";
 import qualificationRoutes from "./routes/qualification.routes.js";
+import path from "path";
 
 const app = express();
+// A4 Deployment: serve the built React app (dist/app) - same as the prof's deploy example
+const CURRENT_WORKING_DIR = process.cwd();
+app.use(express.static(path.join(CURRENT_WORKING_DIR, "dist/app")));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -27,6 +31,13 @@ app.use(cookieParser());
 app.use(compress());
 app.use(helmet());
 app.use(cors());
+// A4 Deployment: catch-all route for React Router.
+// If someone refreshes or opens a direct link like /about, the server has no /about page,
+// so we send index.html and React Router shows the correct page.
+// This must stay AFTER all the API routes above.
+app.get("/{*splat}", function (req, res) {
+  res.sendFile(path.join(CURRENT_WORKING_DIR, "dist/app", "index.html"));
+});
 
 // Error handler - sends 401 for missing/invalid tokens, 400 for other errors
 app.use((err, req, res, next) => {

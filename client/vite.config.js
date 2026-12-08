@@ -15,10 +15,8 @@ changeOrigin: true,
 },
 },
 },
+// A4 Deployment: build the React app into ../dist/app so Express can serve it (same as the prof's deploy example)
 build: {
-manifest: true,
-rollupOptions: {
-input: "./src/main.jsx",
-},
-},
-});
+emptyOutDir: true,
+outDir: "../dist/app",
+}})
