@@ -1,26 +1,33 @@
 import React from 'react'
+// A4 Performance: lazy and Suspense let pages load only when they are opened
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Home from './components/Home'
 import About from './src/about'
 import Contact from './src/contact'
-import Education from './src/education'
-import Project from './src/project'
 import Services from './src/services'
 
 import Layout from './components/Layout'
-// NEW: Assignment 3 pages
-import Signup from './user/Signup.jsx'
-import Signin from './lib/Signin.jsx'
 import PrivateRoute from './lib/PrivateRoute.jsx'
-import NewProject from './project/NewProject.jsx'
-import EditProject from './project/EditProject.jsx'
-import NewQualification from './qualification/NewQualification.jsx'
-import EditQualification from './qualification/EditQualification.jsx'
-import Messages from './contact/Messages.jsx'
-import EditContact from './contact/EditContact.jsx'
+
+// A4 Performance: these pages use Material UI (a big library), so they are lazy loaded.
+// Their code is only downloaded when someone visits the page, which makes the first page load faster.
+const Education = lazy(function () { return import('./src/education') })
+const Project = lazy(function () { return import('./src/project') })
+const Signup = lazy(function () { return import('./user/Signup.jsx') })
+const Signin = lazy(function () { return import('./lib/Signin.jsx') })
+const NewProject = lazy(function () { return import('./project/NewProject.jsx') })
+const EditProject = lazy(function () { return import('./project/EditProject.jsx') })
+const NewQualification = lazy(function () { return import('./qualification/NewQualification.jsx') })
+const EditQualification = lazy(function () { return import('./qualification/EditQualification.jsx') })
+const Messages = lazy(function () { return import('./contact/Messages.jsx') })
+const EditContact = lazy(function () { return import('./contact/EditContact.jsx') })
+
 const MainRouter = () => {
 return (<div>
 <Layout/>
+    {/* A4 Performance: shows "Loading..." for a moment while a lazy page downloads */}
+    <Suspense fallback={<p>Loading...</p>}>
     <Routes>
     <Route exact path="/" element={<Home />} />
     <Route exact path="/about" element={<About />} />
@@ -41,6 +48,7 @@ return (<div>
     <Route path="/messages" element={<PrivateRoute><Messages /></PrivateRoute>} />
     <Route path="/contact/edit/:contactId" element={<PrivateRoute><EditContact /></PrivateRoute>} />
 </Routes>
+    </Suspense>
 </div>
 )
 }
