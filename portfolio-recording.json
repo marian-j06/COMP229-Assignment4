@@ -1,0 +1,180 @@
+{
+    "title": "portfolio-recording",
+    "steps": [
+        {
+            "type": "setViewport",
+            "width": 885,
+            "height": 812,
+            "deviceScaleFactor": 1,
+            "isMobile": false,
+            "hasTouch": false,
+            "isLandscape": false
+        },
+        {
+            "type": "navigate",
+            "url": "https://comp229-assignment4-srkw.onrender.com/",
+            "assertedEvents": [
+                {
+                    "type": "navigation",
+                    "url": "https://comp229-assignment4-srkw.onrender.com/",
+                    "title": "Jason Mariano | Portfolio"
+                }
+            ]
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "section > div"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/section/div"
+                ],
+                [
+                    "pierce/section > div"
+                ],
+                [
+                    "text/About MeView"
+                ]
+            ],
+            "offsetY": 37.9765625,
+            "offsetX": 695.5
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Home"
+                ],
+                [
+                    "nav > a:nth-of-type(2)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div/nav/a[2]"
+                ],
+                [
+                    "pierce/nav > a:nth-of-type(2)"
+                ],
+                [
+                    "text/Home"
+                ]
+            ],
+            "offsetY": 13.3984375,
+            "offsetX": 30.171875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/About"
+                ],
+                [
+                    "#root > div > div a:nth-of-type(3)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div/nav/a[3]"
+                ],
+                [
+                    "pierce/#root > div > div a:nth-of-type(3)"
+                ]
+            ],
+            "offsetY": 17.3984375,
+            "offsetX": 32.2890625
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Education"
+                ],
+                [
+                    "a:nth-of-type(4)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div/nav/a[4]"
+                ],
+                [
+                    "pierce/a:nth-of-type(4)"
+                ],
+                [
+                    "text/Education"
+                ]
+            ],
+            "offsetY": 7.3984375,
+            "offsetX": 58.71875
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Project"
+                ],
+                [
+                    "a:nth-of-type(5)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div/nav/a[5]"
+                ],
+                [
+                    "pierce/a:nth-of-type(5)"
+                ],
+                [
+                    "text/Project"
+                ]
+            ],
+            "offsetY": 7.8984375,
+            "offsetX": 15.359375
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Services"
+                ],
+                [
+                    "a:nth-of-type(6)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div/nav/a[6]"
+                ],
+                [
+                    "pierce/a:nth-of-type(6)"
+                ],
+                [
+                    "text/Services"
+                ]
+            ],
+            "offsetY": 9.3984375,
+            "offsetX": 34.78125
+        },
+        {
+            "type": "click",
+            "target": "main",
+            "selectors": [
+                [
+                    "aria/Contact"
+                ],
+                [
+                    "a:nth-of-type(7)"
+                ],
+                [
+                    "xpath///*[@id=\"root\"]/div/div/nav/a[7]"
+                ],
+                [
+                    "pierce/a:nth-of-type(7)"
+                ],
+                [
+                    "text/Contact"
+                ]
+            ],
+            "offsetY": 13.3984375,
+            "offsetX": 24.71875
+        }
+    ]
+}

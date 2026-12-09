@@ -15,3 +15,10 @@
 
 // Import commands.js using ES2015 syntax:
 import './commands'
+
+// A4: the app cancels unfinished requests when changing pages quickly (normal), so do not fail tests for it
+Cypress.on("uncaught:exception", function (err) {
+  if (err.name === "AbortError" || err.message.includes("aborted")) {
+    return false;
+  }
+});
