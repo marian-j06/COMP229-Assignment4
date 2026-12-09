@@ -6,8 +6,9 @@ export default function Home() {
         <section className="home-hero">
             <h2>Welcome to my portfolio</h2>
 
+                        {/* A4 CI/CD demo: new content added on a separate branch and merged into main */}
             <p className="home-intro">
-                Hi, I'm Jason an AI Software Engineering student at Centennial College building different projects as I learn.
+                Update: this portfolio is deployed on Render with automatic CI/CD from GitHub. Every merge into main redeploys the site.
             </p>
 
             <p className="home-mission">
